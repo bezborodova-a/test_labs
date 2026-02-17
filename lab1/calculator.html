@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Пикми Калькулятор</title>
+    <style>
+        body {
+            background: #ffd6e7;
+            font-family: Arial;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+        }
+        
+        .calculator {
+            background: #ffd6e7;
+            padding: 20px;
+        }
+        
+        .calculator-title {
+            text-align: center;
+            color: #000;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+        
+        #result {
+            width: 250px;
+            height: 40px;
+            border: 1px solid #000;
+            font-size: 18px;
+            text-align: right;
+            padding: 0 10px;
+            margin-bottom: 15px;
+            background: #fff;
+            color: #000;
+        }
+        
+        .buttons-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 8px;
+        }
+        
+        button {
+            height: 45px;
+            border: 1px solid #000;
+            font-size: 16px;
+            background: #d6f7d6;
+            color: #000;
+        }
+    </style>
+</head>
+<body>
+    <div class="calculator">
+        <div class="calculator-title">Пикми Калькулятор</div>
+        <input type="text" id="result" readonly placeholder="0">
+        
+        <div class="buttons-grid">
+            <button onclick="appendNumber('7')">7</button>
+            <button onclick="appendNumber('8')">8</button>
+            <button onclick="appendNumber('9')">9</button>
+            <button onclick="appendOperator('/')">/</button>
+            
+            <button onclick="appendNumber('4')">4</button>
+            <button onclick="appendNumber('5')">5</button>
+            <button onclick="appendNumber('6')">6</button>
+            <button onclick="appendOperator('*')">*</button>
+            
+            <button onclick="appendNumber('1')">1</button>
+            <button onclick="appendNumber('2')">2</button>
+            <button onclick="appendNumber('3')">3</button>
+            <button onclick="appendOperator('-')">-</button>
+            
+            <button onclick="appendNumber('0')">0</button>
+            <button onclick="clearResult()">C</button>
+            <button onclick="calculate()">=</button>
+            <button onclick="appendOperator('+')">+</button>
+        </div>
+    </div>
+
+    <script>
+        function appendNumber(num) {
+            let resultField = document.getElementById('result');
+            if (resultField.value === '0' || resultField.value === 'Error: Division by zero' || resultField.value === 'Error') {
+                resultField.value = num;
+            } else {
+                resultField.value += num;
+            }
+        }
+        
+        function appendOperator(operator) {
+            let resultField = document.getElementById('result');
+            if (resultField.value === 'Error: Division by zero' || resultField.value === 'Error') {
+                resultField.value = '0';
+            }
+            resultField.value += operator;
+        }
+        
+        function clearResult() {
+            document.getElementById('result').value = '0';
+        }
+        
+        function calculate() {
+            try {
+                let expression = document.getElementById('result').value;
+                
+                if (expression.includes('/0')) {
+                    document.getElementById('result').value = 'Error: Division by zero';
+                    return;
+                }
+                
+                let result = eval(expression);
+                
+                if (!isFinite(result)) {
+                    document.getElementById('result').value = 'Error';
+                } else {
+                    document.getElementById('result').value = result;
+                }
+            } catch (e) {
+                document.getElementById('result').value = 'Error';
+            }
+        }
+    </script>
+</body>
+</html>

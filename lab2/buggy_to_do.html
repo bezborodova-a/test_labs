@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Todo List с багами</title>
+    <style>
+        body {
+            background: #ffd6e7;
+            font-family: Arial;
+            max-width: 600px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        
+        .container {
+            background: #d6f7d6;
+            padding: 20px;
+            border: 1px solid #000;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #000;
+        }
+        
+        input[type="text"] {
+            width: 70%;
+            padding: 8px;
+            border: 1px solid #000;
+        }
+        
+        button {
+            padding: 8px 15px;
+            background: #ffd6e7;
+            border: 1px solid #000;
+            cursor: pointer;
+        }
+        
+        ul {
+            list-style: none;
+            padding: 0;
+        }
+        
+        li {
+            padding: 10px;
+            border: 1px solid #000;
+            margin: 5px 0;
+            background: #fff;
+        }
+        
+        .completed {
+            text-decoration: line-through;
+            opacity: 0.6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>Todo List с багами</h1>
+        
+        <div>
+            <input type="text" id="taskInput" placeholder="Введите задачу...">
+            <button onclick="addTask()">Добавить</button>
+        </div>
+        
+        <ul id="taskList"></ul>
+        
+        <div>
+            <button onclick="clearCompleted()">Удалить выполненные</button>
+            <button onclick="clearAll()">Удалить все</button>
+        </div>
+    </div>
+
+    <script>
+        let tasks = [];
+        
+        function addTask() {
+            const taskInput = document.getElementById('taskInput');
+            const taskText = taskInput.value.trim();
+            
+            // БАГ 1: Можно добавить пустую задачу
+            if (taskText === '') {
+                tasks.push(''); // БАГ - добавляем пустую строку
+            } else {
+                tasks.push(taskText);
+            }
+            
+            taskInput.value = '';
+            renderTasks();
+        }
+        
+        function renderTasks() {
+            const taskList = document.getElementById('taskList');
+            taskList.innerHTML = '';
+            
+            // БАГ 2: Неправильный индекс в цикле
+            for (let i = 0; i <= tasks.length; i++) {
+                const task = tasks[i];
+                const li = document.createElement('li');
+                li.innerHTML = `
+                    <span>${task}</span>
+                    <button onclick="toggleTask(${i})">✓</button>
+                    <button onclick="deleteTask(${i})">✗</button>
+                `;
+                taskList.appendChild(li);
+            }
+        }
+        
+        function toggleTask(index) {
+            // БАГ 3: Нет проверки на существование индекса
+            const li = document.getElementById('taskList').children[index];
+            li.classList.toggle('completed');
+        }
+        
+        function deleteTask(index) {
+            // БАГ 4: Неправильное удаление - удаляем всегда первую задачу
+            tasks.shift();
+            renderTasks();
+        }
+        
+        function clearCompleted() {
+            // БАГ 5: Функция не работает
+            alert('Эта функция временно недоступна');
+        }
+        
+        function clearAll() {
+            // БАГ 6: Удаляет только половину задач
+            tasks = tasks.slice(0, Math.floor(tasks.length / 2));
+            renderTasks();
+        }
+        
+        // БАГ 7: Enter не добавляет задачу
+    </script>
+</body>
+</html>

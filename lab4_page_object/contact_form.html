@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Контактная форма</title>
+    <style>
+        body {
+            background: #ffd6e7;
+            font-family: Arial;
+            max-width: 500px;
+            margin: 50px auto;
+            padding: 20px;
+        }
+        
+        .form-container {
+            background: #d6f7d6;
+            padding: 20px;
+            border: 1px solid #000;
+        }
+        
+        h2 {
+            text-align: center;
+            color: #000;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: bold;
+        }
+        
+        input[type="text"],
+        input[type="email"],
+        textarea {
+            width: 95%;
+            padding: 8px;
+            border: 1px solid #000;
+        }
+        
+        button {
+            padding: 10px 20px;
+            background: #ffd6e7;
+            border: 1px solid #000;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        
+        .error {
+            color: red;
+            font-size: 12px;
+            margin-top: 5px;
+        }
+        
+        .success {
+            color: green;
+            font-weight: bold;
+            margin-top: 15px;
+        }
+        
+        .required::after {
+            content: " *";
+            color: red;
+        }
+    </style>
+</head>
+<body>
+    <div class="form-container">
+        <h2>Контактная форма</h2>
+        
+        <form id="contactForm" onsubmit="return validateForm()">
+            <div class="form-group">
+                <label for="name" class="required">Имя:</label>
+                <input type="text" id="name" name="name">
+                <div id="nameError" class="error"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="email" class="required">Email:</label>
+                <input type="email" id="email" name="email">
+                <div id="emailError" class="error"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="phone">Телефон:</label>
+                <input type="text" id="phone" name="phone" placeholder="+7 (999) 123-45-67">
+                <div id="phoneError" class="error"></div>
+            </div>
+            
+            <div class="form-group">
+                <label for="message" class="required">Сообщение:</label>
+                <textarea id="message" name="message" rows="4"></textarea>
+                <div id="messageError" class="error"></div>
+            </div>
+            
+            <button type="submit">Отправить</button>
+            
+            <div id="successMessage" class="success"></div>
+        </form>
+    </div>
+
+    <script>
+        function validateForm() {
+            let isValid = true;
+            
+            // Очищаем предыдущие ошибки
+            document.querySelectorAll('.error').forEach(el => el.textContent = '');
+            document.getElementById('successMessage').textContent = '';
+            
+            // Проверка имени
+            const name = document.getElementById('name').value.trim();
+            if (name === '') {
+                document.getElementById('nameError').textContent = 'Имя обязательно для заполнения';
+                isValid = false;
+            } else if (name.length < 2) {
+                document.getElementById('nameError').textContent = 'Имя должно быть не менее 2 символов';
+                isValid = false;
+            }
+            
+            // Проверка email
+            const email = document.getElementById('email').value.trim();
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (email === '') {
+                document.getElementById('emailError').textContent = 'Email обязателен для заполнения';
+                isValid = false;
+            } else if (!emailRegex.test(email)) {
+                document.getElementById('emailError').textContent = 'Введите корректный email';
+                isValid = false;
+            }
+// Проверка телефона (необязательное поле)
+            const phone = document.getElementById('phone').value.trim();
+            if (phone !== '' && !/^\+7 \(\d{3}\) \d{3}-\d{2}-\d{2}$/.test(phone)) {
+                document.getElementById('phoneError').textContent = 'Формат: +7 (999) 123-45-67';
+                isValid = false;
+            }
+            
+            // Проверка сообщения
+            const message = document.getElementById('message').value.trim();
+            if (message === '') {
+                document.getElementById('messageError').textContent = 'Сообщение обязательно для заполнения';
+                isValid = false;
+            } else if (message.length < 10) {
+                document.getElementById('messageError').textContent = 'Сообщение должно быть не менее 10 символов';
+                isValid = false;
+            }
+            
+            // Если все ок - показываем успешное сообщение
+            if (isValid) {
+                document.getElementById('successMessage').textContent = ' Форма успешно отправлена!';
+                // Здесь обычно был бы AJAX запрос на сервер
+            }
+            
+            return false; // Предотвращаем перезагрузку страницы для демонстрации
+        }
+    </script>
+</body>
+</html>
